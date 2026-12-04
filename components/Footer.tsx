@@ -1,10 +1,14 @@
 import { Download } from 'lucide-react';
+import LiveStatusBadge from './LiveStatusBadge';
 
 export default function Footer() {
   return (
     <footer className="border-t border-mono-800 py-8 px-4 sm:px-8 md:px-12 text-center font-display text-xs text-mono-400 relative z-20 bg-mono-950/90 backdrop-blur">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5">
-        <div>© 2026 KUKARAKSHAN PANCHADSARAM. ALL RIGHTS RESERVED.</div>
+        <div className="flex flex-col sm:flex-row items-center gap-3">
+          <div>© 2026 KUKARAKSHAN PANCHADSARAM. ALL RIGHTS RESERVED.</div>
+          <LiveStatusBadge compact />
+        </div>
 
         <div className="flex items-center space-x-3 sm:space-x-4 text-mono-300">
           <a

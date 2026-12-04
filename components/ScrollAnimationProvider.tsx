@@ -214,8 +214,62 @@ export default function ScrollAnimationProvider({ children }: { children: React.
       }
     });
 
+    // Cursor-following spotlight effect across bento sections and cards
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let rafId = 0;
+    let lastX = -9999;
+    let lastY = -9999;
+
+    const updateSpotlights = () => {
+      const targets = document.querySelectorAll<HTMLElement>(
+        'main section:not(#hero-section), .tilt-card'
+      );
+      const proximity = 260;
+
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const isNear =
+          lastX >= rect.left - proximity &&
+          lastX <= rect.right + proximity &&
+          lastY >= rect.top - proximity &&
+          lastY <= rect.bottom + proximity;
+
+        if (isNear) {
+          el.style.setProperty('--spotlight-x', `${lastX - rect.left}px`);
+          el.style.setProperty('--spotlight-y', `${lastY - rect.top}px`);
+          el.setAttribute('data-spotlight-active', 'true');
+        } else if (el.getAttribute('data-spotlight-active') === 'true') {
+          el.removeAttribute('data-spotlight-active');
+        }
+      });
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      lastX = e.clientX;
+      lastY = e.clientY;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateSpotlights);
+    };
+
+    const handlePointerLeave = () => {
+      lastX = -9999;
+      lastY = -9999;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateSpotlights);
+    };
+
+    if (canHover) {
+      window.addEventListener('pointermove', handlePointerMove, { passive: true });
+      document.addEventListener('pointerleave', handlePointerLeave);
+    }
+
     return () => {
       ctx.revert();
+      if (canHover) {
+        cancelAnimationFrame(rafId);
+        window.removeEventListener('pointermove', handlePointerMove);
+        document.removeEventListener('pointerleave', handlePointerLeave);
+      }
     };
   }, []);
 

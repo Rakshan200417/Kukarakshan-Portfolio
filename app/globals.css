@@ -14,6 +14,11 @@ body {
   font-family: var(--font-jakarta), sans-serif;
 }
 
+main section[id],
+main div[id] {
+  scroll-margin-top: 96px;
+}
+
 /* body::after {
   content: "";
   position: fixed;
@@ -92,4 +97,76 @@ body {
   transform: translateY(-8px) scale(1.22) rotate(calc(var(--r, 0) * 4deg));
   color: #ffffff;
   text-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 35px rgba(255, 255, 255, 0.5);
+}
+
+.hero-name-container {
+  container-type: inline-size;
+}
+.hero-firstname {
+  font-size: clamp(0.75rem, 3.8cqi, 1rem);
+}
+.hero-lastname {
+  font-size: clamp(1rem, 7.4cqi, 1.85rem);
+}
+
+/* Cursor-following monochrome spotlight for bento sections and cards */
+@media (hover: hover) and (pointer: fine) {
+  main section:not(#hero-section),
+  .tilt-card {
+    position: relative;
+  }
+
+  main section:not(#hero-section)::before,
+  .tilt-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      420px circle at var(--spotlight-x, -999px) var(--spotlight-y, -999px),
+      rgba(255, 255, 255, 0.06),
+      transparent 65%
+    );
+  }
+
+  .tilt-card::before {
+    background: radial-gradient(
+      260px circle at var(--spotlight-x, -999px) var(--spotlight-y, -999px),
+      rgba(255, 255, 255, 0.11),
+      transparent 65%
+    );
+  }
+
+  main section:not(#hero-section)::after,
+  .tilt-card::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      260px circle at var(--spotlight-x, -999px) var(--spotlight-y, -999px),
+      rgba(255, 255, 255, 0.5),
+      transparent 70%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+
+  main section:not(#hero-section)[data-spotlight-active="true"]::before,
+  main section:not(#hero-section)[data-spotlight-active="true"]::after,
+  .tilt-card[data-spotlight-active="true"]::before,
+  .tilt-card[data-spotlight-active="true"]::after {
+    opacity: 1;
+  }
 }

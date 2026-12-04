@@ -1,6 +1,7 @@
 'use client';
 
 import { Download, MessageCircle, ArrowUpRight } from 'lucide-react';
+import LiveStatusBadge from './LiveStatusBadge';
 
 export default function Hero() {
   const firstName = 'PANCHADSARAM';
@@ -51,10 +52,13 @@ export default function Hero() {
         {/* LEFT COLUMN: Core Identity */}
         <div className="gs-reveal-left md:col-span-4 flex flex-col justify-end pb-4 space-y-5 order-2 md:order-1 text-left">
           <div>
+            <div className="mb-3">
+              <LiveStatusBadge />
+            </div>
             <span className="text-xs font-display text-mono-200 uppercase tracking-widest block mb-1 font-semibold">CORE IDENTITY</span>
-            <h2 className="font-anton text-2xl sm:text-3xl lg:text-[2.6rem] tracking-wide text-white uppercase leading-[1.08]">
-              FULL STACK DEVELOPER<br />
-              <span className="text-mono-200">WITH AI KNOWLEDGE</span>
+            <h2 className="font-anton text-2xl sm:text-3xl lg:text-[2.6rem] tracking-wide text-white uppercase leading-none flex flex-col gap-1.5">
+              <span>AI-POWERED</span>
+              <span className="text-mono-200">FULL STACK DEVELOPER</span>
             </h2>
             <div className="text-xs font-body text-mono-200 uppercase tracking-wider mt-3 space-y-1 font-medium">
               <p className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-white rounded-full"></span> AGENTIC WORKFLOWS & PROMPTING</p>
@@ -85,9 +89,9 @@ export default function Hero() {
 
         {/* RIGHT COLUMN */}
         <div className="gs-reveal-right md:col-span-4 flex flex-col justify-end pb-4 space-y-4 order-3 text-left min-w-0">
-          <div className="min-w-0">
-            <div className="font-syne font-extrabold uppercase tracking-tight select-none">
-              <div className="text-sm sm:text-base text-mono-300 font-bold tracking-wider leading-none">
+          <div className="min-w-0 w-full">
+            <div className="hero-name-container w-full font-syne font-extrabold uppercase tracking-tight select-none">
+              <div className="hero-firstname text-mono-300 font-bold tracking-wider leading-none whitespace-nowrap">
                 {firstName.split('').map((letter, i) => (
                   <span
                     key={i}
@@ -98,7 +102,7 @@ export default function Hero() {
                   </span>
                 ))}
               </div>
-              <div className="text-2xl sm:text-[1.75rem] lg:text-[2rem] text-white font-extrabold mt-1 tracking-tight whitespace-nowrap leading-tight">
+              <div className="hero-lastname text-white font-extrabold mt-1 tracking-tight whitespace-nowrap leading-tight">
                 {lastName.split('').map((letter, i) => (
                   <span
                     key={i}
